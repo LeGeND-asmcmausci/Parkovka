@@ -25,11 +25,11 @@ edit('index.html',a=>a.replace(/content="Parkovka — [^"]+"/,'content="Smart Pa
 <script>
 const bar=document.getElementById('demoBar');
 const showBar=()=>bar.style.display=(!location.hash||['#/login','#/register'].includes(location.hash))?'none':'flex';
-showBar();addEventListener('hashchange',showBar);
+showBar();addEventListener('hashchange',showBar);setInterval(showBar,350);
 document.getElementById('resetDemo').onclick=()=>{
  localStorage.removeItem('parkovka.session.v1');
  localStorage.removeItem('parkovka.fixture-state.v1');
- location.replace('/?reset='+Date.now()+'#/login');
+ history.replaceState(null,'','/#/login'); location.reload();
 };
 </script></body>`));
 const folder='public/images/';
